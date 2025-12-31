@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, Anshika</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #6a5acd;
+            --secondary-color: #9370db;
+            --accent-color: #d8bfd8;
+            --bg-gradient: linear-gradient(135deg, #0a0a2a, #1a1a4a, #2a2a6a);
+            --window-color: rgba(10, 15, 35, 0.9);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Subtle background effect */
+        .subtle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.05;
+            background: radial-gradient(circle at center, var(--primary-color) 0%, transparent 70%);
+        }
+        
+        /* Night rain effect */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .raindrop {
+            position: absolute;
+            width: 1px;
+            height: 15px;
+            background: linear-gradient(to bottom, rgba(100, 150, 255, 0.5), rgba(100, 150, 255, 0.1));
+            animation: rain-fall linear infinite;
+            border-radius: 10px;
+        }
+        
+        /* Snowflake animation */
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 1.2rem;
+            opacity: 0.6;
+            z-index: -1;
+            animation: snowfall linear infinite;
+            pointer-events: none;
+        }
+        
+        /* Window frame aesthetic */
+        .window-frame {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 95vw;
+            height: 95vh;
+            max-width: 500px;
+            max-height: 850px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 20px rgba(100, 100, 255, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .window-glass {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border-radius: 18px;
+            backdrop-filter: blur(3px);
+        }
+        
+        /* Main container */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 90vh;
+            background: var(--window-color);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.05);
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Header with Happy New Year */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(to bottom, rgba(106, 90, 205, 0.3), rgba(106, 90, 205, 0.1));
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, #fff, #d8bfd8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-weight: 300;
+            margin-top: 10px;
+            color: #d8bfd8;
+        }
+        
+        /* Envelope section */
+        .envelope-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 300px;
+            position: relative;
+        }
+        
+        .envelope-instruction {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .envelope {
+            position: relative;
+            width: 200px;
+            height: 120px;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+        
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6a5acd, #9370db);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #5a4acd, #6a5acd);
+            clip-path: polygon(50% 0%, 100% 85%, 0% 85%);
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 3;
+        }
+        
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        
+        .envelope-content {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: calc(100% - 40px);
+            height: calc(100% - 40px);
+            background: white;
+            z-index: 1;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6a5acd;
+            font-weight: bold;
+            font-size: 1.1rem;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .envelope.open .envelope-content {
+            opacity: 1;
+        }
+        
+        /* Message container (initially hidden) */
+        .message-container {
+            padding: 25px 20px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            text-align: justify;
+            display: none;
+            animation: fadeInUp 1s ease forwards;
+            max-height: 65vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) rgba(255, 255, 255, 0.1);
+        }
+        
+        .message-container::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .message-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .message-container::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .message-section {
+            margin-bottom: 22px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border-left: 3px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .message-section:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(5px);
+        }
+        
+        .name {
+            color: #d8bfd8;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            color: #ffcc00;
+            font-weight: 500;
+        }
+        
+        .english-text {
+            color: #b19cd9;
+            font-style: italic;
+        }
+        
+        /* Floating elements */
+        .floating-element {
+            position: fixed;
+            font-size: 1.5rem;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatUp 15s linear infinite;
+            opacity: 0.3;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+        
+        .closing-message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+        }
+        
+        .year {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #6a5acd, #9370db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 15px 0;
+            letter-spacing: 3px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .final-note {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes rain-fall {
+            0% { transform: translateY(-100px); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        
+        @keyframes snowfall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .gentle-pulse {
+            animation: gentlePulse 3s infinite ease-in-out;
+        }
+        
+        /* Mobile-first responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.6rem;
+            }
+            
+            .container {
+                max-width: 95%;
+                min-height: 85vh;
+            }
+            
+            .envelope {
+                width: 180px;
+                height: 110px;
+            }
+            
+            .message-container {
+                font-size: 1.05rem;
+                padding: 20px 15px;
+                max-height: 55vh;
+            }
+            
+            .year {
+                font-size: 2.6rem;
+            }
+            
+            .window-frame {
+                width: 98vw;
+                height: 90vh;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .envelope {
+                width: 160px;
+                height: 100px;
+            }
+            
+            .message-container {
+                font-size: 1rem;
+                padding: 15px 12px;
+                line-height: 1.6;
+            }
+            
+            .message-section {
+                padding: 15px;
+                margin-bottom: 18px;
+            }
+            
+            .year {
+                font-size: 2.2rem;
+            }
+            
+            .closing-message {
+                font-size: 1rem;
+                padding: 12px;
+            }
+        }
+        
+        /* Instagram Story/Reel feel */
+        .story-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(106, 90, 205, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(147, 112, 219, 0.08) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Subtle background effect -->
+    <div class="subtle-bg"></div>
+    
+    <!-- Night rain effect -->
+    <div class="rain-container" id="rainContainer"></div>
+    
+    <!-- Snowflakes -->
+    <div class="snowflakes-container" id="snowflakesContainer"></div>
+    
+    <!-- Window frame aesthetic -->
+    <div class="window-frame">
+        <div class="window-glass"></div>
+    </div>
+    
+    <!-- Instagram Story effect -->
+    <div class="story-effect"></div>
+    
+    <!-- Main container -->
+    <div class="container">
+        <div class="header">
+            <h1>Happy New Year</h1>
+            <p class="subtitle">A heartfelt message for Anshika</p>
+        </div>
+        
+        <!-- Envelope section -->
+        <div class="envelope-container" id="envelopeContainer">
+            <div class="envelope-instruction">
+                <i class="fas fa-hand-point-down"></i> Touch/Click the envelope to open
+            </div>
+            
+            <div class="envelope" id="envelope">
+                <div class="envelope-body"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-content">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: #6a5acd;">✉️</div>
+                        <div style="margin-top: 10px; font-weight: bold;">For Anshika</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center; color: rgba(255, 255, 255, 0.6);">
+                <i class="fas fa-envelope-open-text"></i> Open to read the message
+            </div>
+        </div>
+        
+        <!-- Message container (hidden initially) -->
+        <div class="message-container" id="messageContainer">
+            <div class="message-section">
+                <span class="english-text">Happy New Year, <span class="name">Anshika</span>.</span><br><br>
+                मुझे लगता है कि कहीं न कहीं मेरी वजह से तुम्हें असहजता हुई होगी, और उसके लिए मैं <span class="english-text">sincerely sorry</span> हूँ।
+            </div>
+            
+            <div class="message-section">
+                अब समझ में आता है कि किसी भी रिश्ते में जबरदस्ती नहीं होनी चाहिए।
+            </div>
+            
+            <div class="message-section">
+                आज ये सब सोचने पर थोड़ा बचपना सा लगता है, इसलिए बस यही कहना था—
+                <span class="highlight">आज के बाद मैं तुम्हें किसी भी तरह से परेशान नहीं करूँगा।</span>
+            </div>
+            
+            <div class="message-section">
+                ना सामने आकर,<br>
+                ना कोई मैसेज,<br>
+                ना कोई स्टोरी।
+            </div>
+            
+            <div class="footer">
+                <div class="closing-message">
+                    अगर तुमने ये पढ़ लिया, तो धन्यवाद—मेरी भावना समझने के लिए।<br>
+                    <span class="english-text">Take care.</span>
+                </div>
+                
+                <div class="year" id="yearElement">2025</div>
+                
+                <div class="final-note">
+                    एक नए साल की शुभकामनाएं<br>
+                    <div style="margin-top: 8px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.5);">
+                        This message comes with respect and understanding
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get elements
+            const envelope = document.getElementById('envelope');
+            const envelopeContainer = document.getElementById('envelopeContainer');
+            const messageContainer = document.getElementById('messageContainer');
+            const rainContainer = document.getElementById('rainContainer');
+            const snowflakesContainer = document.getElementById('snowflakesContainer');
+            const yearElement = document.getElementById('yearElement');
+            
+            // Set current year
+            const currentYear = new Date().getFullYear();
+            const nextYear = currentYear + 1;
+            yearElement.textContent = nextYear;
+            
+            // Create rain effect
+            function createRain() {
+                const rainCount = 60;
+                
+                for (let i = 0; i < rainCount; i++) {
+                    const raindrop = document.createElement('div');
+                    raindrop.className = 'raindrop';
+                    
+                    // Random properties
+                    const left = Math.random() * 100;
+                    const animationDuration = 1.5 + Math.random() * 2;
+                    const animationDelay = Math.random() * 5;
+                    const height = 8 + Math.random() * 15;
+                    
+                    raindrop.style.left = left + 'vw';
+                    raindrop.style.animationDuration = animationDuration + 's';
+                    raindrop.style.animationDelay = animationDelay + 's';
+                    raindrop.style.height = height + 'px';
+                    raindrop.style.opacity = 0.2 + Math.random() * 0.3;
+                    
+                    rainContainer.appendChild(raindrop);
+                }
+            }
+            
+            // Create snowflakes
+            function createSnowflakes() {
+                const snowflakeCount = 25;
+                const snowflakeEmojis = ['❄️', '✨', '💎'];
+                
+                for (let i = 0; i < snowflakeCount; i++) {
+                    const snowflake = document.createElement('div');
+                    snowflake.className = 'snowflake';
+                    snowflake.innerHTML = snowflakeEmojis[Math.floor(Math.random() * snowflakeEmojis.length)];
+                    
+                    // Random properties
+                    const left = Math.random() * 100;
+                    const animationDuration = 8 + Math.random() * 15;
+                    const animationDelay = Math.random() * 10;
+                    const fontSize = 1 + Math.random() * 1.5;
+                    
+                    snowflake.style.left = left + 'vw';
+                    snowflake.style.animationDuration = animationDuration + 's';
+                    snowflake.style.animationDelay = animationDelay + 's';
+                    snowflake.style.fontSize = fontSize + 'rem';
+                    
+                    snowflakesContainer.appendChild(snowflake);
+                }
+            }
+            
+            // Create floating elements
+            function createFloatingElements() {
+                const elementCount = 15;
+                const elementEmojis = ['❄️', '✨', '🌟', '💫'];
+                
+                for (let i = 0; i < elementCount; i++) {
+                    const element = document.createElement('div');
+                    element.className = 'floating-element';
+                    element.innerHTML = elementEmojis[Math.floor(Math.random() * elementEmojis.length)];
+                    
+                    // Random properties
+                    const left = Math.random() * 100;
+                    const animationDuration = 10 + Math.random() * 20;
+                    const animationDelay = Math.random() * 15;
+                    const fontSize = 1.2 + Math.random() * 1.5;
+                    
+                    element.style.left = left + 'vw';
+                    element.style.animationDuration = animationDuration + 's';
+                    element.style.animationDelay = animationDelay + 's';
+                    element.style.fontSize = fontSize + 'rem';
+                    
+                    document.body.appendChild(element);
+                }
+            }
+            
+            // Envelope click event
+            let isOpen = false;
+            envelope.addEventListener('click', function() {
+                if (!isOpen) {
+                    // Open envelope
+                    envelope.classList.add('open');
+                    isOpen = true;
+                    
+                    // Show message after delay
+                    setTimeout(() => {
+                        envelopeContainer.style.display = 'none';
+                        messageContainer.style.display = 'block';
+                        
+                        // Create subtle effect
+                        createSubtleEffect();
+                    }, 800);
+                }
+            });
+            
+            // Touch support for mobile
+            envelope.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                envelope.click();
+            });
+            
+            // Create subtle effect when message opens
+            function createSubtleEffect() {
+                // Add a gentle pulse to message sections
+                const messageSections = document.querySelectorAll('.message-section');
+                messageSections.forEach((section, index) => {
+                    setTimeout(() => {
+                        section.classList.add('gentle-pulse');
+                        setTimeout(() => {
+                            section.classList.remove('gentle-pulse');
+                        }, 2000);
+                    }, index * 300);
+                });
+            }
+            
+            // Add moon to window
+            const moon = document.createElement('div');
+            moon.innerHTML = '🌙';
+            moon.style.position = 'fixed';
+            moon.style.top = '15%';
+            moon.style.right = '15%';
+            moon.style.fontSize = '2.5rem';
+            moon.style.opacity = '0.2';
+            moon.style.zIndex = '0';
+            moon.style.pointerEvents = 'none';
+            document.body.appendChild(moon);
+            
+            // Add stars
+            function createStars() {
+                const starCount = 20;
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement('div');
+                    star.innerHTML = '✨';
+                    star.style.position = 'fixed';
+                    star.style.top = Math.random() * 100 + 'vh';
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.fontSize = (0.5 + Math.random() * 1) + 'rem';
+                    star.style.opacity = '0.1';
+                    star.style.zIndex = '0';
+                    star.style.pointerEvents = 'none';
+                    star.style.animation = `gentlePulse ${3 + Math.random() * 5}s infinite ease-in-out`;
+                    document.body.appendChild(star);
+                }
+            }
+            
+            // Initialize effects
+            createRain();
+            createSnowflakes();
+            createFloatingElements();
+            createStars();
+            
+            // Add click effect on message sections
+            document.querySelectorAll('.message-section').forEach(section => {
+                section.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
